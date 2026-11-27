@@ -220,8 +220,8 @@ export function LiveInterviewRoom({
 
   return (
     <div className="relative w-full h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] overflow-hidden bg-slate-950">
-      {/* Floating Perspective Switcher HUD (Single, Centered, No Overlaps) */}
-      <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xl px-2.5 py-1.5 rounded-full border border-slate-700/80 shadow-2xl">
+      {/* Floating Perspective Switcher HUD (Docked at top-left to eliminate center monitor collisions) */}
+      <div className="absolute top-3 left-4 sm:left-6 z-40 flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-xl px-2.5 py-1.5 rounded-full border border-slate-700/80 shadow-2xl">
         {renderMode === "3d" && (
           <>
             <button

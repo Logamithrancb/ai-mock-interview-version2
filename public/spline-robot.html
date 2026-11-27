@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spline 3D Robot</title>
+  <title>NOVA 3D AI Robot</title>
   <style>
     * {
       margin: 0;
@@ -14,21 +14,120 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: transparent;
+      background: transparent !important;
+      background-color: transparent !important;
     }
     spline-viewer {
       width: 100%;
       height: 100%;
       display: block;
-    }
-    /* Hide the Spline logo badge for clean SaaS hero presentation */
-    #logo {
-      display: none !important;
+      background: transparent !important;
+      background-color: transparent !important;
     }
   </style>
   <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.51/build/spline-viewer.js"></script>
 </head>
 <body>
-  <spline-viewer url="https://prod.spline.design/YiJE1RXYk0aeLkyw/scene.splinecode"></spline-viewer>
+  <spline-viewer id="splineRobot" url="https://prod.spline.design/YiJE1RXYk0aeLkyw/scene.splinecode"></spline-viewer>
+
+  <script>
+    const viewer = document.getElementById('splineRobot');
+
+    function applySplineModifications() {
+      if (!viewer) return;
+
+      // 1. Shadow Root Watermark & Canvas Styling
+      if (viewer.shadowRoot) {
+        // Remove watermark badge permanently
+        const logos = viewer.shadowRoot.querySelectorAll('#logo, a[href*="spline"], a');
+        logos.forEach(el => el.remove());
+
+        // Inject scoped stylesheet
+        if (!viewer.shadowRoot.querySelector('#spline-transparency-fix')) {
+          const shadowStyle = document.createElement('style');
+          shadowStyle.id = 'spline-transparency-fix';
+          shadowStyle.textContent = `
+            #logo, a[href*="spline.design"], a[href*="spline"], a {
+              display: none !important;
+              opacity: 0 !important;
+              visibility: hidden !important;
+              pointer-events: none !important;
+              width: 0 !important;
+              height: 0 !important;
+              position: absolute !important;
+              left: -9999px !important;
+            }
+            #canvas3d, canvas {
+              background: transparent !important;
+              background-color: transparent !important;
+            }
+          `;
+          viewer.shadowRoot.appendChild(shadowStyle);
+
+          // Watch for late insertions
+          try {
+            const observer = new MutationObserver(() => {
+              const dynamicLogos = viewer.shadowRoot.querySelectorAll('#logo, a[href*="spline"], a');
+              dynamicLogos.forEach(el => el.remove());
+              const canvas = viewer.shadowRoot.querySelector('canvas');
+              if (canvas) {
+                canvas.style.setProperty('background', 'transparent', 'important');
+              }
+            });
+            observer.observe(viewer.shadowRoot, { childList: true, subtree: true });
+          } catch (e) {}
+        }
+
+        const canvas = viewer.shadowRoot.querySelector('canvas');
+        if (canvas) {
+          canvas.style.setProperty('background', 'transparent', 'important');
+          canvas.style.setProperty('background-color', 'transparent', 'important');
+        }
+      }
+
+      // 2. Three.js Scene & WebGL Canvas Transparency
+      const app = viewer._app || viewer.app;
+      if (app) {
+        try {
+          if (typeof app.setBackgroundColor === 'function') {
+            app.setBackgroundColor('transparent');
+          }
+          if (app._scene) {
+            app._scene.background = null;
+            if (app._scene.activePage && app._scene.activePage.bgColor) {
+              app._scene.activePage.bgColor.r = 0.027; // match #070b14 dark base
+              app._scene.activePage.bgColor.g = 0.043;
+              app._scene.activePage.bgColor.b = 0.078;
+              app._scene.activePage.bgColor.a = 0; // 100% alpha transparent
+            }
+          }
+          if (app._renderer) {
+            if (typeof app._renderer.setClearColor === 'function') {
+              app._renderer.setClearColor(0x070b14, 0);
+            }
+            if (typeof app._renderer.setClearAlpha === 'function') {
+              app._renderer.setClearAlpha(0);
+            }
+            app._renderer.clearAlphaOverride = 0;
+          }
+          if (typeof app._requestRenderAutoMode === 'function') {
+            app._requestRenderAutoMode();
+          }
+        } catch (err) {}
+      }
+    }
+
+    viewer.addEventListener('load', applySplineModifications);
+
+    // Boot loop to guarantee transparency and logo removal as soon as elements appear
+    let attempts = 0;
+    const interval = setInterval(() => {
+      applySplineModifications();
+      attempts++;
+      if (attempts > 100) {
+        clearInterval(interval);
+      }
+    }, 40);
+  </script>
 </body>
 </html>

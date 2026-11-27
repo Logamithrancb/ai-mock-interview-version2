@@ -4,7 +4,7 @@ import * as React from "react";
 import { AvatarCanvas } from "@/components/3d/avatar-canvas";
 import { FallbackOrb } from "@/components/3d/fallback-orb";
 import { type AvatarState } from "@/components/interview/live-interview-room";
-import { Volume2, Bot } from "lucide-react";
+import { Volume2, Bot, Sparkles } from "lucide-react";
 
 interface DeskWorkstationRoomProps {
   avatarState: AvatarState;
@@ -20,9 +20,6 @@ export function DeskWorkstationRoom({
   viewMode,
   screenContent,
 }: DeskWorkstationRoomProps) {
-  // Use the 3D Spline Robot (NOVA) from the hero/dashboard as default, with option to view Holo Orb
-  const [avatarMode, setAvatarMode] = React.useState<"spline" | "holo">("spline");
-
   // Ambient bias light glow color based on avatar state
   const stateColorGlow = React.useMemo(() => {
     switch (avatarState) {
@@ -67,12 +64,12 @@ export function DeskWorkstationRoom({
         className={`relative w-full h-full flex items-center justify-center transition-all duration-700 ease-out ${
           viewMode === "monitor"
             ? "p-2 sm:p-4 scale-100"
-            : "p-4 sm:p-6 lg:p-8 scale-[0.93] lg:scale-[0.96]"
+            : "p-3 sm:p-5 lg:p-6 scale-[0.96] lg:scale-[0.98]"
         }`}
       >
         <div className="relative w-full max-w-7xl h-full flex flex-col items-center justify-center">
           {/* Workstation Container: Monitor + Side Holographic AI Avatar */}
-          <div className="relative w-full h-[calc(100vh-8.5rem)] max-h-[820px] flex items-center justify-center gap-6">
+          <div className="relative w-full h-[calc(100vh-6.5rem)] max-h-[850px] flex items-center justify-center gap-6">
             
             {/* 1. PHYSICAL COMPUTER MONITOR (THE INTERVIEW HAPPENS ON THIS SCREEN) */}
             <div
@@ -83,11 +80,11 @@ export function DeskWorkstationRoom({
               }`}
             >
               {/* Overhead ScreenBar Desk Lamp */}
-              <div className="relative z-20 flex flex-col items-center">
-                <div className="w-80 h-2.5 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-full border border-slate-600/70 shadow-lg flex items-center justify-center">
-                  <div className="w-64 h-1 bg-amber-200/90 rounded-full shadow-[0_0_12px_#fde68a]" />
+              <div className="relative z-20 flex flex-col items-center mb-1">
+                <div className="w-80 h-2 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-full border border-slate-600/70 shadow-lg flex items-center justify-center">
+                  <div className="w-64 h-0.5 bg-amber-200/90 rounded-full shadow-[0_0_10px_#fde68a]" />
                 </div>
-                <div className="w-4 h-1.5 bg-slate-800 border-x border-slate-700" />
+                <div className="w-4 h-1 bg-slate-800 border-x border-slate-700" />
               </div>
 
               {/* Monitor Chassis Bezel */}
@@ -100,15 +97,15 @@ export function DeskWorkstationRoom({
 
                   {/* Floating PiP NOVA AI Mini-Card when in Monitor Focus */}
                   {viewMode === "monitor" && (
-                    <div className="absolute top-4 right-4 z-30 animate-in fade-in slide-in-from-top-2 duration-300 pointer-events-auto">
-                      <div className="flex items-center gap-3 bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 rounded-2xl px-3 py-2 shadow-[0_0_25px_rgba(6,182,212,0.3)]">
-                        <div className="w-10 h-10 rounded-full bg-slate-900 border border-cyan-400/40 flex items-center justify-center overflow-hidden shrink-0">
-                          <FallbackOrb state={avatarState} amplitude={amplitude} className="w-12 h-12 scale-50" />
+                    <div className="absolute top-3 right-4 z-30 animate-in fade-in slide-in-from-top-2 duration-300 pointer-events-auto">
+                      <div className="flex items-center gap-3 bg-slate-950/90 backdrop-blur-xl border border-cyan-500/40 rounded-2xl px-3.5 py-2 shadow-[0_0_25px_rgba(6,182,212,0.3)]">
+                        <div className="w-9 h-9 rounded-full bg-slate-900 border border-cyan-400/40 flex items-center justify-center overflow-hidden shrink-0">
+                          <FallbackOrb state={avatarState} amplitude={amplitude} className="w-10 h-10 scale-50" />
                         </div>
                         <div className="flex flex-col">
                           <div className="flex items-center gap-1.5">
-                            <Bot className="h-3 w-3 text-cyan-400" />
-                            <span className="text-[11px] font-mono font-bold text-slate-100">NOVA AI</span>
+                            <Bot className="h-3.5 w-3.5 text-cyan-400" />
+                            <span className="text-xs font-mono font-bold text-slate-100">NOVA AI</span>
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
                                 avatarState === "speaking"
@@ -153,8 +150,8 @@ export function DeskWorkstationRoom({
 
               {/* Monitor Aluminum Stand & Heavy Base */}
               <div className="relative z-10 flex flex-col items-center shrink-0">
-                <div className="w-12 h-5 bg-gradient-to-b from-slate-800 to-slate-900 border-x border-slate-700" />
-                <div className="w-44 h-2.5 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-md border border-slate-600 shadow-md" />
+                <div className="w-12 h-4 bg-gradient-to-b from-slate-800 to-slate-900 border-x border-slate-700" />
+                <div className="w-44 h-2 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-md border border-slate-600 shadow-md" />
               </div>
             </div>
 
@@ -162,8 +159,8 @@ export function DeskWorkstationRoom({
             {viewMode === "desk" && (
               <div className="hidden lg:flex flex-col items-center justify-center w-[26%] xl:w-[24%] h-full animate-in fade-in slide-in-from-right-4 duration-500">
                 {/* Holographic Emitter Column */}
-                <div className="relative w-full flex flex-col items-center bg-slate-950/75 rounded-2xl border border-cyan-500/35 p-3.5 backdrop-blur-xl shadow-[0_0_40px_rgba(6,182,212,0.15)]">
-                  {/* Header Badge & Model Switcher */}
+                <div className="relative w-full flex flex-col items-center bg-slate-950/80 rounded-2xl border border-cyan-500/35 p-3.5 backdrop-blur-xl shadow-[0_0_40px_rgba(6,182,212,0.15)]">
+                  {/* Header Badge */}
                   <div className="flex items-center justify-between w-full px-1 pb-2.5 border-b border-slate-800/80 mb-1">
                     <div className="flex items-center gap-1.5">
                       <Bot className="h-4 w-4 text-cyan-400" />
@@ -173,15 +170,6 @@ export function DeskWorkstationRoom({
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      {/* Visual Mode Selector: 3D NOVA Spline vs Holo Orb */}
-                      <button
-                        onClick={() => setAvatarMode((prev) => (prev === "spline" ? "holo" : "spline"))}
-                        className="px-2 py-0.5 rounded text-[9px] font-mono border border-slate-700 bg-slate-900/80 text-cyan-400 hover:border-cyan-500/60 transition-colors"
-                        title="Toggle 3D Robot / Holographic Orb visual mode"
-                      >
-                        {avatarMode === "spline" ? "3D NOVA" : "HOLO ORB"}
-                      </button>
-
                       <span
                         className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full ${
                           avatarState === "speaking"
@@ -196,12 +184,12 @@ export function DeskWorkstationRoom({
                     </div>
                   </div>
 
-                  {/* High-Fidelity 3D Avatar Scene */}
+                  {/* High-Fidelity 3D NOVA AI Robot (from hero/dashboard) */}
                   <div className="relative w-full h-[320px] flex items-center justify-center overflow-hidden">
                     <AvatarCanvas
                       state={avatarState}
                       amplitude={amplitude}
-                      mode={avatarMode}
+                      mode="spline"
                     />
                   </div>
 
@@ -230,42 +218,6 @@ export function DeskWorkstationRoom({
               </div>
             )}
           </div>
-
-          {/* ========================================================
-              PHYSICAL DESK ACCESSORIES (KEYBOARD, MOUSEPAD, MAT)
-              Visible in Desk View to give that cozy Henry Heffernan atmosphere
-             ======================================================== */}
-          {viewMode === "desk" && (
-            <div className="relative w-full max-w-4xl h-14 mt-[-6px] flex items-center justify-between px-8 bg-gradient-to-b from-slate-900/90 via-slate-950 to-black rounded-b-3xl border-b-2 border-x border-slate-800/80 shadow-[0_15px_30px_rgba(0,0,0,0.8)] animate-in fade-in duration-700">
-              {/* Backlit Mechanical Keyboard with state-reactive underglow */}
-              <div className="relative flex items-center justify-center mx-auto">
-                <div
-                  className="w-80 h-8 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center gap-1.5 shadow-inner transition-colors duration-500"
-                  style={{ boxShadow: `0 4px 15px ${stateColorGlow}` }}
-                >
-                  <div className="w-12 h-4 rounded bg-slate-800/80 border border-slate-700 text-[8px] font-mono text-slate-400 flex items-center justify-center">
-                    SPACE
-                  </div>
-                  <div className="w-8 h-4 rounded bg-slate-800/80 border border-slate-700 text-[8px] font-mono text-slate-400 flex items-center justify-center">
-                    TAB
-                  </div>
-                  <div className="w-16 h-4 rounded bg-slate-800/80 border border-slate-700 text-[8px] font-mono text-slate-400 flex items-center justify-center">
-                    ENTER
-                  </div>
-                </div>
-              </div>
-
-              {/* Wireless Gaming Mouse with glowing scroll wheel */}
-              <div className="hidden sm:flex items-center gap-2">
-                <div className="w-7 h-11 rounded-full bg-slate-900 border border-slate-700 shadow-md flex flex-col items-center pt-1.5">
-                  <div
-                    className="w-1.5 h-3 rounded-full transition-colors duration-500"
-                    style={{ background: stateColorGlow.replace("0.28", "0.9").replace("0.35", "0.9") }}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>

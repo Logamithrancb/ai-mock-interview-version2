@@ -50,7 +50,7 @@ export function SplineRobot({
 
       {/* Seamless Spline 3D Robot Embed (Isolates viewer console errors from Next.js devtools overlay) */}
       <iframe
-        src="/spline-robot.html"
+        src="/spline-robot.html?v=transparent-1.2"
         onLoad={() => setIsLoaded(true)}
         className={`w-full h-full border-0 bg-transparent transition-opacity duration-700 pointer-events-auto ${
           isLoaded ? "opacity-100" : "opacity-0"
