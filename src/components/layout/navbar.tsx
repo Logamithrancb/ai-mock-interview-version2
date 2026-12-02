@@ -20,7 +20,7 @@ export function Navbar() {
           className="flex items-center group transition-transform active:scale-95 shrink-0"
           title="mockyone - AI Mock Interview Platform"
         >
-          <Logo showBetaBadge size="md" />
+          <Logo size="md" />
         </Link>
 
         {/* Desktop Nav Items */}

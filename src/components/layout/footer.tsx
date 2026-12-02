@@ -77,7 +77,7 @@ export function Footer() {
               className="inline-flex items-center group transition-transform duration-200 active:scale-95"
               title="mockyone - AI Mock Interview Platform"
             >
-              <Logo size="md" showBetaBadge={true} />
+              <Logo size="md" />
             </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">

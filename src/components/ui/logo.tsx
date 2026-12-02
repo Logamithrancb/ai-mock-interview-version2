@@ -7,14 +7,12 @@ interface LogoProps {
   variant?: "full" | "icon";
   size?: "sm" | "md" | "lg";
   className?: string;
-  showBetaBadge?: boolean;
 }
 
 export function Logo({
   variant = "full",
   size = "md",
   className = "",
-  showBetaBadge = false,
 }: LogoProps) {
   const dimensions = React.useMemo(() => {
     switch (size) {
@@ -150,12 +148,6 @@ export function Logo({
           <circle cx="286" cy="-6" r="5.5" fill="#FFF200" stroke="#183A44" strokeWidth="2.5" />
         </g>
       </svg>
-
-      {showBetaBadge && (
-        <span className="hidden sm:inline-flex text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-semibold tracking-wider">
-          v1.0 Beta
-        </span>
-      )}
     </div>
   );
 }
